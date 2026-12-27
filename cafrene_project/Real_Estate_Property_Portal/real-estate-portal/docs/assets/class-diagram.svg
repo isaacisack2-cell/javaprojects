@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="850" fill="#f7f8f4"/>
+<text x="600" y="42" text-anchor="middle" font-family="Arial" font-size="27" font-weight="bold" fill="#17251f">EstateHub — Domain Class Diagram</text>
+<defs><style>
+.box{fill:#fff;stroke:#1c6b4a;stroke-width:2;rx:9}.head{fill:#1c6b4a}.ct{font: bold 17px Arial;fill:white}.tx{font:14px Arial;fill:#24352c}.rel{stroke:#64756b;stroke-width:2;fill:none}.rl{font:13px Arial;fill:#43574b}
+</style></defs>
+<!-- boxes -->
+<g>
+<rect class="box" x="40" y="100" width="245" height="185"/><rect class="head" x="40" y="100" width="245" height="38"/><text class="ct" x="162" y="125" text-anchor="middle">User</text>
+<text class="tx" x="58" y="163">id: Long</text><text class="tx" x="58" y="185">fullName: String</text><text class="tx" x="58" y="207">email: String</text><text class="tx" x="58" y="229">passwordHash: String</text><text class="tx" x="58" y="251">role: UserRole</text><text class="tx" x="58" y="273">phone: String</text>
+<rect class="box" x="385" y="90" width="270" height="220"/><rect class="head" x="385" y="90" width="270" height="38"/><text class="ct" x="520" y="115" text-anchor="middle">Property</text>
+<text class="tx" x="403" y="153">id: Long</text><text class="tx" x="403" y="175">title: String</text><text class="tx" x="403" y="197">description: String</text><text class="tx" x="403" y="219">location: String</text><text class="tx" x="403" y="241">price: double</text><text class="tx" x="403" y="263">propertyType: PropertyType</text><text class="tx" x="403" y="285">seller: User</text>
+<rect class="box" x="820" y="90" width="300" height="170"/><rect class="head" x="820" y="90" width="300" height="38"/><text class="ct" x="970" y="115" text-anchor="middle">Listing</text>
+<text class="tx" x="840" y="155">id: Long</text><text class="tx" x="840" y="179">status: ListingStatus</text><text class="tx" x="840" y="203">biddingEnabled: boolean</text><text class="tx" x="840" y="227">property: Property</text>
+<rect class="box" x="820" y="365" width="300" height="170"/><rect class="head" x="820" y="365" width="300" height="38"/><text class="ct" x="970" y="390" text-anchor="middle">Bid</text>
+<text class="tx" x="840" y="430">id: Long</text><text class="tx" x="840" y="454">amount: double</text><text class="tx" x="840" y="478">status: BidStatus</text><text class="tx" x="840" y="502">buyer: User</text><text class="tx" x="840" y="524">listing: Listing</text>
+<rect class="box" x="385" y="390" width="270" height="175"/><rect class="head" x="385" y="390" width="270" height="38"/><text class="ct" x="520" y="415" text-anchor="middle">VirtualTour</text>
+<text class="tx" x="403" y="455">id: Long</text><text class="tx" x="403" y="479">title: String</text><text class="tx" x="403" y="503">tourType: TourType</text><text class="tx" x="403" y="527">tourUrl: String</text><text class="tx" x="403" y="551">property: Property</text>
+<rect class="box" x="40" y="390" width="245" height="150"/><rect class="head" x="40" y="390" width="245" height="38"/><text class="ct" x="162" y="415" text-anchor="middle">TourBooking</text>
+<text class="tx" x="58" y="455">id: Long</text><text class="tx" x="58" y="479">preferredDateTime</text><text class="tx" x="58" y="503">status: String</text><text class="tx" x="58" y="527">buyer: User</text>
+<rect class="box" x="385" y="650" width="270" height="130"/><rect class="head" x="385" y="650" width="270" height="38"/><text class="ct" x="520" y="675" text-anchor="middle">Favorite</text><text class="tx" x="403" y="715">id: Long</text><text class="tx" x="403" y="739">buyer: User</text><text class="tx" x="403" y="763">property: Property</text>
+<rect class="box" x="820" y="650" width="300" height="130"/><rect class="head" x="820" y="650" width="300" height="38"/><text class="ct" x="970" y="675" text-anchor="middle">Notification</text><text class="tx" x="840" y="715">id: Long</text><text class="tx" x="840" y="739">message: String</text><text class="tx" x="840" y="763">read: boolean</text>
+</g>
+<!-- relations -->
+<path class="rel" d="M285 190 L385 190"/><text class="rl" x="300" y="178">seller 1 : many</text>
+<path class="rel" d="M655 180 L820 180"/><text class="rl" x="690" y="168">1 : 1</text>
+<path class="rel" d="M970 260 L970 365"/><text class="rl" x="982" y="320">1 : many</text>
+<path class="rel" d="M655 475 L820 475"/><text class="rl" x="690" y="463">property tours</text>
+<path class="rel" d="M285 465 L385 465"/><text class="rl" x="300" y="453">buyer booking</text>
+<path class="rel" d="M520 310 L520 390"/>
+<path class="rel" d="M162 285 L162 390"/>
+<path class="rel" d="M520 565 L520 650"/>
+<path class="rel" d="M970 535 L970 650"/>
+<text x="600" y="820" text-anchor="middle" font-family="Arial" font-size="13" fill="#66756e">Simplified conceptual diagram — see CLASS_DIAGRAM.md for full UML relationships.</text>
+</svg>

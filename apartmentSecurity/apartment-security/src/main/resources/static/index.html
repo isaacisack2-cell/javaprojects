@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gatewise | Apartment Security</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">G</span>
+
+            <span>
+                gatewise<span class="brand-dot">.</span>
+                <small>APARTMENT SECURITY</small>
+            </span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="nav-menu">
+
+            <button class="nav-link active"
+                    data-page="dashboard">
+                ◫ Dashboard
+            </button>
+
+            <button class="nav-link"
+                    data-page="visitors">
+                ♙ Visitors
+                <span class="nav-count"
+                      id="visitorNavCount">0</span>
+            </button>
+
+            <button class="nav-link"
+                    data-page="passes">
+                ▤ Gate passes
+            </button>
+
+            <button class="nav-link"
+                    data-page="logs">
+                ≋ Security logs
+            </button>
+
+        </nav>
+
+        <div class="side-label side-label-spaced">
+            MANAGEMENT
+        </div>
+
+        <nav class="nav-menu">
+
+            <button class="nav-link"
+                    data-page="apartments">
+                ⌂ Apartments
+            </button>
+
+            <button class="nav-link"
+                    data-page="users">
+                ♧ System users
+            </button>
+
+            <button class="nav-link"
+                    data-page="settings">
+                ⚙ Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-card">
+
+                <div class="support-icon">✦</div>
+
+                <strong>Need a hand?</strong>
+
+                <p>
+                    Check the project guide for setup
+                    and usage tips.
+                </p>
+
+                <a href="README.md" target="_blank">
+                    Open project guide ↗
+                </a>
+
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Admin Demo</strong>
+                    <small>System administrator</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu"
+                        id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace /
+                    <strong id="breadcrumbTitle">
+                        Dashboard
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="system-status">
+                    <i></i> System operational
+                </span>
+
+                <button class="icon-button"
+                        id="exportTop">
+                    ⇩
+                </button>
+
+                <div class="avatar top-avatar">
+                    AD
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active-page"
+                 id="page-dashboard">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        APARTMENT SECURITY MANAGEMENT
+                    </p>
+
+                    <h1>
+                        Good morning, Admin
+                        <span>✦</span>
+                    </h1>
+
+                    <p class="muted">
+                        Here's what's happening around
+                        your property today.
+                    </p>
+                </div>
+
+                <button class="primary-button"
+                        data-open-register>
+                    ＋ Register visitor
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stat-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total visitors today</span>
+                        <span class="stat-icon blue">♙</span>
+                    </div>
+
+                    <strong id="statToday">0</strong>
+
+                    <small>Visitor activity today</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Currently inside</span>
+                        <span class="stat-icon green">⌂</span>
+                    </div>
+
+                    <strong id="statInside">0</strong>
+
+                    <small>Visitors checked in</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Pending approvals</span>
+                        <span class="stat-icon amber">◷</span>
+                    </div>
+
+                    <strong id="statPending">0</strong>
+
+                    <small>Awaiting security action</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Passes issued</span>
+                        <span class="stat-icon violet">▤</span>
+                    </div>
+
+                    <strong id="statPasses">0</strong>
+
+                    <small>Generated gate passes</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD TABLES -->
+            <div class="dashboard-grid">
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Recent visitors</h2>
+
+                            <p class="muted">
+                                Latest visitor activity
+                            </p>
+                        </div>
+
+                        <button class="text-button"
+                                data-go="visitors">
+                            View all →
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>VISITOR</th>
+                                    <th>APARTMENT</th>
+                                    <th>ARRIVAL</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentVisitors"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="recentEmpty">
+                        No visitors registered yet.
+                    </div>
+
+                </section>
+
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Live activity</h2>
+
+                            <p class="muted">
+                                Recent security events
+                            </p>
+                        </div>
+
+                        <span class="live-pill">
+                            <i></i> LIVE
+                        </span>
+
+                    </div>
+
+                    <div class="activity-list"
+                         id="recentActivity">
+                    </div>
+
+                    <div class="empty-state"
+                         id="activityEmpty">
+                        No activity recorded yet.
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="panel quick-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Quick actions</h2>
+
+                        <p class="muted">
+                            Common security desk tasks
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="quick-actions">
+
+                    <button data-open-register>
+                        <span class="quick-icon blue">＋</span>
+
+                        <span>
+                            <b>Register visitor</b>
+                            <small>Create visitor record</small>
+                        </span>
+
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+
+                    <button data-go="visitors">
+                        <span class="quick-icon green">✓</span>
+
+                        <span>
+                            <b>Manage arrivals</b>
+                            <small>Check visitors in or out</small>
+                        </span>
+
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+
+                    <button data-go="logs">
+                        <span class="quick-icon violet">≋</span>
+
+                        <span>
+                            <b>Security logs</b>
+                            <small>Review recorded events</small>
+                        </span>
+
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- VISITORS PAGE -->
+        <section class="page" id="page-visitors">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">VISITOR MANAGEMENT</p>
+
+                    <h1>Visitors</h1>
+
+                    <p class="muted">
+                        Register, review and manage property access.
+                    </p>
+                </div>
+
+                <button class="primary-button"
+                        data-open-register>
+                    ＋ Register visitor
+                </button>
+
+            </div>
+
+
+            <section class="panel">
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input id="visitorSearch"
+                               type="search"
+                               placeholder="Search visitors...">
+                    </div>
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All statuses
+                        </option>
+
+                        <option>Pending</option>
+                        <option>Checked-in</option>
+                        <option>Checked-out</option>
+                        <option>Rejected</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>VISITOR</th>
+                                <th>PHONE</th>
+                                <th>APARTMENT</th>
+                                <th>PURPOSE</th>
+                                <th>ARRIVAL</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="visitorRows"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="visitorEmpty">
+                    No matching visitor records.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- GATE PASSES PAGE -->
+        <section class="page" id="page-passes">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">ACCESS CONTROL</p>
+                    <h1>Gate passes</h1>
+
+                    <p class="muted">
+                        Review and print visitor passes.
+                    </p>
+                </div>
+
+            </div>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Issued gate passes</h2>
+                        <p class="muted">
+                            Passes are generated after check-in.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PASS ID</th>
+                                <th>VISITOR</th>
+                                <th>APARTMENT</th>
+                                <th>ISSUED</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="passRows"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="passEmpty">
+                    No gate passes have been issued.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- SECURITY LOGS -->
+        <section class="page" id="page-logs">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">AUDIT TRAIL</p>
+                    <h1>Security logs</h1>
+
+                    <p class="muted">
+                        Chronological security activity records.
+                    </p>
+                </div>
+
+                <button class="secondary-button"
+                        id="exportLogs">
+                    ⇩ Export CSV
+                </button>
+
+            </div>
+
+
+            <section class="panel">
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input id="logSearch"
+                               type="search"
+                               placeholder="Search activity...">
+
+                    </div>
+
+                    <span class="muted"
+                          id="logCount">
+                        0 events
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TIME</th>
+                                <th>EVENT</th>
+                                <th>DETAILS</th>
+                                <th>RECORDED BY</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="logRows"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="logEmpty">
+                    No security events recorded.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- APARTMENTS -->
+        <section class="page" id="page-apartments">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">PROPERTY DIRECTORY</p>
+                    <h1>Apartments</h1>
+
+                    <p class="muted">
+                        Apartment units available in the property.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="unit-grid"
+                 id="unitGrid">
+            </div>
+
+        </section>
+
+
+        <!-- USERS -->
+        <section class="page" id="page-users">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">TEAM DIRECTORY</p>
+                    <h1>System users</h1>
+
+                    <p class="muted">
+                        Demo users and their system roles.
+                    </p>
+                </div>
+
+            </div>
+
+            <section class="panel">
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Admin Demo</td>
+                                <td>Administrator</td>
+                                <td>Active</td>
+                            </tr>
+
+                            <tr>
+                                <td>Security Guard</td>
+                                <td>Security officer</td>
+                                <td>Active</td>
+                            </tr>
+
+                            <tr>
+                                <td>Property Manager</td>
+                                <td>Property manager</td>
+                                <td>Active</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">PREFERENCES</p>
+                    <h1>Settings</h1>
+
+                    <p class="muted">
+                        Prototype configuration and data controls.
+                    </p>
+                </div>
+
+            </div>
+
+            <section class="panel settings-panel">
+
+                <h2>Property information</h2>
+
+                <label>
+                    Property name
+                    <input value="Gatewise Apartment Complex"
+                           disabled>
+                </label>
+
+                <label>
+                    Timezone
+                    <input value="East Africa Time (UTC+3)"
+                           disabled>
+                </label>
+
+                <hr>
+
+                <h2>Demo data</h2>
+
+                <p class="muted">
+                    Data is stored locally in this browser.
+                </p>
+
+                <button class="danger-button"
+                        id="clearData">
+                    Clear all demo data
+                </button>
+
+                <h2>THEME</h2>
+                <button onclick="toggleMode()" id="toggleModeBtn">🌙 Dark Mode</button>
+            </section>
+
+        </section>
+
+
+        <footer class="footer">
+            GATEWISE · APARTMENT SECURITY MANAGEMENT
+            <span>Frontend prototype · v1.0</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- REGISTER VISITOR MODAL -->
+<div class="modal-backdrop" id="visitorModal">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+
+            <div>
+                <p class="eyebrow">NEW VISIT RECORD</p>
+
+                <h2>Register a visitor</h2>
+
+                <p class="muted">
+                    Enter visitor information below.
+                </p>
+            </div>
+
+            <button class="close-button"
+                    id="closeModal">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="visitorForm">
+
+            <div class="form-grid">
+
+                <label>
+                    Visitor full name *
+                    <input name="name"
+                           required
+                           minlength="2"
+                           placeholder="Visitor name">
+                </label>
+
+
+                <label>
+                    Phone number *
+                    <input name="phone"
+                           required
+                           type="tel"
+                           placeholder="07XX XXX XXX">
+                </label>
+
+
+                <label>
+                    Apartment number *
+
+                    <select name="apartment" required>
+
+                        <option value="">
+                            Select apartment
+                        </option>
+
+                        <option>A-101</option>
+                        <option>A-102</option>
+                        <option>A-103</option>
+                        <option>B-201</option>
+                        <option>B-202</option>
+                        <option>B-203</option>
+                        <option>C-301</option>
+                        <option>C-302</option>
+                        <option>C-303</option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+                    Visit purpose *
+
+                    <select name="purpose" required>
+
+                        <option value="">
+                            Select purpose
+                        </option>
+
+                        <option>Family / Friend</option>
+                        <option>Delivery</option>
+                        <option>Maintenance</option>
+                        <option>Business meeting</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </label>
+
+
+                <label class="full-field">
+                    Additional note
+
+                    <textarea name="note"
+                              rows="3"
+                              placeholder="Optional information">
+                    </textarea>
+
+                </label>
+
+            </div>
+
+
+            <div class="form-note">
+                A new visitor will be added with
+                <b>Pending</b> status.
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-button">
+                    Save visitor record
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/apps.js"></script>
+
+</body>
+</html>
